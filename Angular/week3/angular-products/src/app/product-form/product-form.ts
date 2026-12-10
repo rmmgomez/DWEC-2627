@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, DestroyRef, inject, output } from '@angular/core';
+import { Component, DestroyRef, inject, output } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Product } from '../interfaces/product';
 import { EncodeBase64Directive } from '../directives/encode-base64-directive';
@@ -27,13 +27,13 @@ export class ProductForm {
 
   // Este método cambia (no gestionamos la inserción en el array de productos)
   addProduct(productForm: NgForm) {
-this.#productsService
-      .insertProduct(this.newProduct)
-      .pipe(takeUntilDestroyed(this.#destroyRef))
-      .subscribe((product) => {
-        this.add.emit(product); // Emitimos el producto (con id) devuelto por el servidor
-        productForm.resetForm(); // Reseteamos los campos de newProduct
-        this.newProduct.imageUrl = ''; // La imagen también (no está vinculada al formulario)
-      });
+    this.#productsService
+    .insertProduct(this.newProduct)
+    .pipe(takeUntilDestroyed(this.#destroyRef))
+    .subscribe((product) => {
+      this.add.emit(product); // Emitimos el producto (con id) devuelto por el servidor
+      productForm.resetForm(); // Reseteamos los campos de newProduct
+      this.newProduct.imageUrl = ''; // La imagen también (no está vinculada al formulario)
+    });
   }
 }
