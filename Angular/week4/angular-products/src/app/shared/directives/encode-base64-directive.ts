@@ -5,6 +5,7 @@ import { Directive, ElementRef, inject, output } from '@angular/core';
   host: {
     '(change)': 'encodeFile()'
   },
+
 })
 export class EncodeBase64Directive {
   encoded = output<string>();

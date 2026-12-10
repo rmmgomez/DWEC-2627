@@ -1,13 +1,14 @@
 import { ChangeDetectorRef, Component, DestroyRef, inject, input, output } from '@angular/core';
-import { IntlCurrencyPipe } from '../pipes/intl-currency-pipe';
+import { IntlCurrencyPipe } from '../../shared/pipes/intl-currency-pipe';
 import { Product } from '../interfaces/product';
 import { DatePipe, UpperCasePipe } from '@angular/common';
-import { StarRating } from '../star-rating/star-rating';
-import { ProductsService } from '../services/products-service';
+import { StarRating } from '../../shared/star-rating/star-rating';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ProductsService } from '../../services/products-service';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [IntlCurrencyPipe, DatePipe, UpperCasePipe, StarRating],
+  imports: [IntlCurrencyPipe, DatePipe, UpperCasePipe, StarRating, RouterLink],
   selector: 'product-item',
   styleUrl: './product-item.css',
   templateUrl: './product-item.html',
@@ -20,6 +21,14 @@ export class ProductItem {
   #changeDetector = inject(ChangeDetectorRef);
   #destroyRef = inject(DestroyRef);
 
+
+  deleteProduct() {
+    this.#productsService
+      .deleteProduct(this.product().id!)
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe(() => this.deleted.emit());
+  }
+  
   changeRating(rating: number) {
     const oldRating = this.product().rating; // Guardamos puntuación actual
     this.product().rating = rating; // Modificamos antes de la llamada
@@ -32,11 +41,5 @@ export class ProductItem {
           this.#changeDetector.markForCheck(); // Detectar cambio
         },
       });
-  }
-  deleteProduct() {
-    this.#productsService
-      .deleteProduct(this.product().id!)
-      .pipe(takeUntilDestroyed(this.#destroyRef))
-      .subscribe(() => this.deleted.emit());
   }
 }

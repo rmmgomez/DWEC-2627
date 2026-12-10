@@ -1,31 +1,28 @@
 import { inject, Service, Signal } from '@angular/core';
-import { Product } from '../interfaces/product';
+import { Product } from '../products/interfaces/product';
+import { map, Observable } from 'rxjs';
 import { HttpClient, httpResource } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
-import { ProductsResponse, SingleProductResponse } from '../interfaces/products-response';
+import { ProductsResponse, SingleProductResponse } from '../products/interfaces/products-response';
 
 @Service()
 export class ProductsService {
-    /* #productsUrl = 'http://localhost:3000/products'; */
     #productsUrl = 'products';
     #http = inject(HttpClient);
-
+  
     readonly productsResource = httpResource<ProductsResponse>(() => `${this.#productsUrl}`, {
         defaultValue: { products: [] },
     });
 
-    /* getProducts(): Observable<Product[]> {
-        return this.#http
-        .get<ProductsResponse>(`${this.#productsUrl}`)
-        .pipe(map((resp) => resp.products));
-    } */
-
     getProductIdResource(id: Signal<number>) {
-        return httpResource<SingleProductResponse>(
-        () => (id() ? `products/${id()}` : undefined), // Cuando es undefined no lanza petición http
-        );
+    return httpResource<SingleProductResponse>(
+      () => (id() ? `products/${id()}` : undefined), // Cuando es undefined no lanza petición http
+    );  
     }
-
+    // getProducts(): Observable<Product[]> {
+    //     return this.#http
+    //     .get<ProductsResponse>(`${this.#productsUrl}`)
+    //     .pipe(map((resp) => resp.products));  
+    // }
     changeRating(idProduct: number, rating: number): Observable<void> {
         return this.#http.put<void>(`${this.#productsUrl}/${idProduct}/rating`, {
         rating: rating,

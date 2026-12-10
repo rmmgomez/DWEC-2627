@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { ProductsPage } from './products-page/products-page';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [ProductsPage],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('angular-products-example');
+  protected readonly title = signal('angular-products');
 }
